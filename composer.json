@@ -1,0 +1,41 @@
+{
+    "name": "neuraldev/legacy-php-security-scanner",
+    "description": "Static analysis security scanner for legacy PHP codebases. Detects SQLi, RCE, auth bypass, and more.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Joshua",
+            "email": "joalvarezweingartt@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "nikic/php-parser": "^5.0",
+        "symfony/console": "^7.0"
+    },
+    "require-dev": {
+        "pestphp/pest": "^3.0",
+        "phpstan/phpstan": "^2.0",
+        "friendsofphp/php-cs-fixer": "^3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Neuraldev\\PhpSecurityScanner\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Neuraldev\\PhpSecurityScanner\\Tests\\": "tests/"
+        }
+    },
+    "bin": ["bin/php-security"],
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "stan": "vendor/bin/phpstan analyse src --level max",
+        "lint": "vendor/bin/php-cs-fixer fix src --dry-run"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

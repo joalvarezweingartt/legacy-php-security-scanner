@@ -1,0 +1,15 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * Legacy PHP Security Scanner — CLI Entry Point
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Symfony\Component\Console\Application;
+use Neuraldev\PhpSecurityScanner\Command\ScanCommand;
+
+$app = new Application('Legacy PHP Security Scanner', '0.1.0');
+$app->add(new ScanCommand());
+$app->run();
